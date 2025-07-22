@@ -1,4 +1,5 @@
-function figuraRefu(ref_llc, obs, obs_zono, obs_zono_min,obs_zono_max, angvel_data,linvel_data, directorio_destino)
+function figuraRefu(ref_llc, obs, obs_zono, obs_zono_min,obs_zono_max, accel_data_ext,linvel_data)
+directorio_destino = fullfile(pwd, 'Plots');
 fig = figure('Name', 'Reference Surge', 'NumberTitle', 'off');
 plot(ref_llc.tiempo,ref_llc.u_ref, 'b', 'LineWidth', 1.5);
 hold on
@@ -44,7 +45,7 @@ plot(ref_llc.tiempo,ref_llc.r_ref, 'b', 'LineWidth', 1.5);
 hold on
 plot(obs.tiempo,obs.r_hat, 'r', 'LineWidth', 1.5);
 plot(obs_zono.tiempo,obs_zono.r_hat, 'k', 'LineWidth', 1.5);
-plot(angvel_data.tiempo,angvel_data.r_imu, 'm', 'LineWidth', 1.5);
+plot(accel_data_ext.tiempo,accel_data_ext.v_r, 'm', 'LineWidth', 1.5);
 plot(obs_zono_min.tiempo,obs_zono_min.r_hat, '--g', 'LineWidth', 1);
 plot(obs_zono_max.tiempo,obs_zono_max.r_hat, '--g', 'LineWidth', 1);
 hold off

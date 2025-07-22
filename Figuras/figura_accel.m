@@ -1,4 +1,5 @@
-function figura_accel(accel_data, angvel_data, obs_guille, linvel_data, directorio_destino)
+function figura_accel(accel_data, obs_guille, linvel_data)
+directorio_destino = fullfile(pwd, 'Plots');
 %% Acceleration
 fig = figure('Name', 'Accelerations data', 'NumberTitle', 'off');
 subplot(2,1,1);

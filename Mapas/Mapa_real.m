@@ -1,4 +1,5 @@
-function Mapa_real( pose_data, pose_data_obs, pose_data_liu, directorio_destino, path, lake, map)
+function Mapa_real(pose_data, obs_zono, path, lake, map)
+directorio_destino = fullfile(pwd, 'Plots');
 % Lake = 0 Mapa Lago de la Vida Grande
 % Lake = 1 Mapa Lago del Alamillo Izquierda
 % Lake = 2 Mapa Lago del Alamillo Derecha
@@ -133,14 +134,13 @@ plot(x_total, y_total, '-y', 'LineWidth', 1.5);
 % Trayectoria real
 plot(pose_data.y(1,1), pose_data.x(1,1), '^','Color','k', 'LineWidth', 1.0,'MarkerFaceColor','b', 'MarkerSize', 9.0 )
 plot(pose_data.y(end,1), pose_data.x(end,1), 'o', 'Color','k','LineWidth', 1.0, 'MarkerFaceColor','g', 'MarkerSize', 9.0);
-plot(pose_data_obs.y_hat, pose_data_obs.x_hat, 'r', 'LineWidth', 1.5);
-% plot(pose_data_liu.y_hat, pose_data_liu.x_hat, 'r', 'LineWidth', 1);
+plot(obs_zono.y_hat, obs_zono.x_hat, 'r', 'LineWidth', 1.5);
 hold off
 xlabel('South $y(m)$','Interpreter','latex','FontSize',12)
 ylabel('East $x(m)$','Interpreter','latex','FontSize',12)
 set(gca, 'XAxisLocation', 'bottom','YAxisLocation', 'right')
 set(gca, 'FontSize', 10);
-leg1 = legend('','','','$Desired~Path$','$Start$','$end$','$Bejarano~et~al.~[6]$');
+leg1 = legend('','','','Desired Path','Start','End','Orihuela el al.');
 set(leg1,'Interpreter','latex');
 set(leg1,'FontSize',12);
 title(mapTitle,'Interpreter','latex','FontSize',15)

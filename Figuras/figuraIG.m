@@ -1,4 +1,5 @@
-function figuraIG(IGu_data, directorio_destino)
+function figuraIG(IGu_data)
+directorio_destino = fullfile(pwd, 'Plots');
 fig = figure('Name', 'Input Gains', 'NumberTitle', 'off');
 subplot(2,1,1);
 plot(IGu_data.tiempo,IGu_data.IGu, 'b', 'LineWidth', 1.5);

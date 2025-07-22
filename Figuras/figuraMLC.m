@@ -1,4 +1,5 @@
-function figuraMLC(error_data, ref_mlc_data, directorio_destino)
+function figuraMLC(error_data, ref_mlc_data)
+directorio_destino = fullfile(pwd, 'Plots');
 fig = figure('Name', 'Desired velocity', 'NumberTitle', 'off');
 plot(ref_mlc_data.tiempo,ref_mlc_data.u_d, 'r', 'LineWidth', 0.5);
 grid on

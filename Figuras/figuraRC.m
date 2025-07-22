@@ -1,4 +1,6 @@
-function figuraRC(RC_data_out, RC_data_over, directorio_destino)
+function figuraRC(RC_data_out, RC_data_over)
+
+directorio_destino = fullfile(pwd, 'Plots');
 fig = figure('Name', 'PWM Signals', 'NumberTitle', 'off');
 plot(RC_data_out.tiempo,RC_data_out.left, 'b', 'LineWidth', 1.5);
 hold on

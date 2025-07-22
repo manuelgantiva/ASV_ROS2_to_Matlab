@@ -1,4 +1,5 @@
-function figura_sigmas(obs_guille, obs_zono, sigmas_zono, sigmas_mod, directorio_destino)
+function figura_sigmas(obs_guille, obs_zono, sigmas_zono, sigmas_mod)
+directorio_destino = fullfile(pwd, 'Plots');
 fig = figure('Name', 'Disturbances estimated', 'NumberTitle', 'off');
 %% 
 subplot(3,1,1);

@@ -1,7 +1,8 @@
-function figura_v_d(angvel_data, linvel_data, obs_guille, obs_zono, obs_zono_min,obs_zono_max, directorio_destino)
+function figura_v_d(accel_data_ext, linvel_data, obs_guille, obs_zono, obs_zono_min,obs_zono_max)
+directorio_destino = fullfile(pwd, 'Plots');
 fig = figure('Name', 'Velocities and disturbances', 'NumberTitle', 'off');
 subplot(3,2,5);
-plot(angvel_data.tiempo,angvel_data.r_imu, 'b', 'LineWidth', 1.5);
+plot(accel_data_ext.tiempo,accel_data_ext.v_r, 'b', 'LineWidth', 1.5);
 hold on
 plot(obs_guille.tiempo,obs_guille.r_hat, 'r', 'LineWidth', 1.5);
 plot(obs_zono.tiempo,obs_zono.r_hat, 'k', 'LineWidth', 1.5);
