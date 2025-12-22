@@ -1,40 +1,49 @@
 function [x_total, y_total] = trayectoria_alamillo1(path)
 
 if path == 0
-    t = linspace(0, 8.0, 100); % Desde 0 hasta 1 con 100 puntos
+    t = linspace(0, 30.0, 100); % Desde 0 hasta 1 con 100 puntos
     % Definir las funciones para x(t) y y(t)
-    x = 0.0 - 1.0 * t;
-    y = 0.0 + 0.0 * t;
+    x = 0.0 + 0.0 * t;
+    y = 0.0 - 1.0 * t;
     
     % Unir las trayectorias
     x_total = x;
     y_total = y;
 
 elseif path == 1
-    % Trayectorias parametrizadas
-    t = linspace(0, 12.5, 100); % Desde 0 hasta 1 con 100 puntos
-    % Definir las funciones para x(t) y y(t)
-    x = 1.0 + 0.0 * t;
-    y = -6.0 -2.0 * t;
-    % Definir parámetros de tiempo
-    t = linspace(3.141592653589793 , 6.283185207179587, 100); %  100 puntos
-    % Definir las funciones para x(t) y y(t)
-    x1 = 3.0000000000000004 + 2.0* cos(t);
-    y1 = -31.0 + 2.0* sin(t);
-    % 
-    t = linspace(0, 12.5, 100); % Desde 0 hasta 1 con 100 puntos
-    % Definir las funciones para x(t) y y(t)
-    x2 = 5.0 + 0.0 * t;
-    y2 = -31.0 + 2.0 * t;
-    % Definir parámetros de tiempo
-    t = linspace(0.0 , 3.141592653589793, 100); %  100 puntos
-    % Definir las funciones para x(t) y y(t)
-    x3 = 3.0 + 2.0 * cos(t);
-    y3 = -6.0 + 2.0* sin(t);
 
+    t = linspace(0, 2*pi, 100); % Desde 0 hasta 1 con 100 puntos
+    % Definir las funciones para x(t) y y(t)
+    x =  -4.0 - 15.0* sin(t);
+    y = -15.0 + 15.0* cos(t);
+    
     % Unir las trayectorias
-    x_total = [x, x1, x2, x3];
-    y_total = [y, y1, y2, y3];
+    x_total = x;
+    y_total = y;
+    % % Trayectorias parametrizadas
+    % t = linspace(0, 12.5, 100); % Desde 0 hasta 1 con 100 puntos
+    % % Definir las funciones para x(t) y y(t)
+    % x = 1.0 + 0.0 * t;
+    % y = -6.0 -2.0 * t;
+    % % Definir parámetros de tiempo
+    % t = linspace(3.141592653589793 , 6.283185207179587, 100); %  100 puntos
+    % % Definir las funciones para x(t) y y(t)
+    % x1 = 3.0000000000000004 + 2.0* cos(t);
+    % y1 = -31.0 + 2.0* sin(t);
+    % % 
+    % t = linspace(0, 12.5, 100); % Desde 0 hasta 1 con 100 puntos
+    % % Definir las funciones para x(t) y y(t)
+    % x2 = 5.0 + 0.0 * t;
+    % y2 = -31.0 + 2.0 * t;
+    % % Definir parámetros de tiempo
+    % t = linspace(0.0 , 3.141592653589793, 100); %  100 puntos
+    % % Definir las funciones para x(t) y y(t)
+    % x3 = 3.0 + 2.0 * cos(t);
+    % y3 = -6.0 + 2.0* sin(t);
+    % 
+    % % Unir las trayectorias
+    % x_total = [x, x1, x2, x3];
+    % y_total = [y, y1, y2, y3];
 
 elseif path == 2
     % Trayectorias parametrizadas

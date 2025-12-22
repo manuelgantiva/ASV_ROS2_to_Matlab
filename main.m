@@ -10,8 +10,8 @@
 % destination_directory.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 close all;clc;clear;
-folder = 'Rosbags 30-10-25\bag_files AGX1\ASV0-30-10-bag-0';
-asv = "ASV0";
+folder = 'Rosbags 15-12-2025\ASV1-15-12-bag-5';
+asv = "ASV1";
 
 addpath Extraer\
 addpath Figuras\
@@ -20,8 +20,8 @@ addpath Figuras\
 % GENERAR DATOS Y GUARDAR EN CARPETA DATA
 
 % Extract observer data
-obs_bejarano = extract_state_observer(folder, asv + "/observer/state_observer_bejarano");          %asv_msgs/msg/StateObserver
-obs_liu = extract_state_observer(folder, asv + "/observer/state_observer_liu");                    %asv_msgs/msg/StateObserver
+% obs_bejarano = extract_state_observer(folder, asv + "/observer/state_observer_bejarano");          %asv_msgs/msg/StateObserver
+% obs_liu = extract_state_observer(folder, asv + "/observer/state_observer_liu");                    %asv_msgs/msg/StateObserver
 obs_zono = extract_state_observer(folder, asv + "/observer/state_observer");                       %asv_msgs/msg/StateObserver
 obs_zono_min = extract_state_observer(folder, asv + "/observer/state_observer_zono_min");          %asv_msgs/msg/StateObserver
 obs_zono_max = extract_state_observer(folder, asv + "/observer/state_observer_zono_max");          %asv_msgs/msg/StateObserver
@@ -68,8 +68,8 @@ valorInicial = RC_data_in(1,3);
 
 % Iterate through each matrix and subtract valorInicial from the last column
 
-obs_bejarano(:,end)    = obs_bejarano(:,end)    - valorInicial;
-obs_liu(:,end)         = obs_liu(:,end)         - valorInicial;
+% obs_bejarano(:,end)    = obs_bejarano(:,end)    - valorInicial;
+% obs_liu(:,end)         = obs_liu(:,end)         - valorInicial;
 obs_zono(:,end)        = obs_zono(:,end)        - valorInicial;
 obs_zono_min(:,end)    = obs_zono_min(:,end)    - valorInicial;
 obs_zono_max(:,end)    = obs_zono_max(:,end)    - valorInicial;
@@ -105,7 +105,7 @@ clear valorInicial
 
 %% Correct IMU reference frame
 
-%linvel_data(:, 2) = -1* linvel_data(:, 2);
+linvel_data(:, 2) = -1* linvel_data(:, 2);
 accel_data(:,6) = -1 * accel_data(:,6);
 accel_data_raw(:,6) = -1 * accel_data_raw(:,6);
 accel_data_ext(:,6) = -1 * accel_data_ext(:,6);
@@ -113,8 +113,8 @@ accel_data_ext(:,6) = -1 * accel_data_ext(:,6);
 
 %% Convert the read data into tables
 
-obs_bejarano = table(obs_bejarano(:,1),obs_bejarano(:,2),obs_bejarano(:,3),obs_bejarano(:,4),obs_bejarano(:,5),obs_bejarano(:,6),obs_bejarano(:,7),obs_bejarano(:,8),obs_bejarano(:,9),obs_bejarano(:,10), 'VariableNames', {'x_hat','y_hat','psi_hat','u_hat','v_hat','r_hat','su_hat','sv_hat','sr_hat','tiempo'});
-obs_liu = table(obs_liu(:,1),obs_liu(:,2),obs_liu(:,3),obs_liu(:,4),obs_liu(:,5),obs_liu(:,6),obs_liu(:,7),obs_liu(:,8),obs_liu(:,9),obs_liu(:,10), 'VariableNames', {'x_hat','y_hat','psi_hat','u_hat','v_hat','r_hat','su_hat','sv_hat','sr_hat','tiempo'});         
+% obs_bejarano = table(obs_bejarano(:,1),obs_bejarano(:,2),obs_bejarano(:,3),obs_bejarano(:,4),obs_bejarano(:,5),obs_bejarano(:,6),obs_bejarano(:,7),obs_bejarano(:,8),obs_bejarano(:,9),obs_bejarano(:,10), 'VariableNames', {'x_hat','y_hat','psi_hat','u_hat','v_hat','r_hat','su_hat','sv_hat','sr_hat','tiempo'});
+% obs_liu = table(obs_liu(:,1),obs_liu(:,2),obs_liu(:,3),obs_liu(:,4),obs_liu(:,5),obs_liu(:,6),obs_liu(:,7),obs_liu(:,8),obs_liu(:,9),obs_liu(:,10), 'VariableNames', {'x_hat','y_hat','psi_hat','u_hat','v_hat','r_hat','su_hat','sv_hat','sr_hat','tiempo'});         
 obs_zono = table(obs_zono(:,1),obs_zono(:,2),obs_zono(:,3),obs_zono(:,4),obs_zono(:,5),obs_zono(:,6),obs_zono(:,7),obs_zono(:,8),obs_zono(:,9),obs_zono(:,10), 'VariableNames', {'x_hat','y_hat','psi_hat','u_hat','v_hat','r_hat','su_hat','sv_hat','sr_hat','tiempo'});
 obs_zono_min  = table(obs_zono_min(:,1),obs_zono_min(:,2),obs_zono_min(:,3),obs_zono_min(:,4),obs_zono_min(:,5),obs_zono_min(:,6),obs_zono_min(:,7),obs_zono_min(:,8),obs_zono_min(:,9),obs_zono_min(:,10), 'VariableNames', {'x_hat','y_hat','psi_hat','u_hat','v_hat','r_hat','su_hat','sv_hat','sr_hat','tiempo'});
 obs_zono_max = table(obs_zono_max(:,1),obs_zono_max(:,2),obs_zono_max(:,3),obs_zono_max(:,4),obs_zono_max(:,5),obs_zono_max(:,6),obs_zono_max(:,7),obs_zono_max(:,8),obs_zono_max(:,9),obs_zono_max(:,10), 'VariableNames', {'x_hat','y_hat','psi_hat','u_hat','v_hat','r_hat','su_hat','sv_hat','sr_hat','tiempo'});  
@@ -156,8 +156,8 @@ addpath Figuras/
 % figuraDatacore(data_core)
 figuraRC(RC_data_out, RC_data_in)
 % figura_v_d(accel_data_ext, linvel_data, obs_bejarano, obs_zono, obs_zono_min,obs_zono_max)
-figura_sigmas(obs_bejarano, obs_zono, sigmas_zono,sigmas_mod)
-figuraRefu(ref_llc_data, obs_bejarano, obs_zono, obs_zono_min,obs_zono_max, accel_data_ext,linvel_data)
+% figura_sigmas(obs_bejarano, obs_zono, sigmas_zono,sigmas_mod)
+figuraRefu(ref_llc_data, obs_zono, obs_zono, obs_zono_min,obs_zono_max, accel_data_ext,linvel_data)
 % figuraIG(IG_data)
 figura_mpc_state(mpc_llc_state)
 figura_mpc_state(mpc_mlc_state)
@@ -175,8 +175,8 @@ figuraMLC(error_data, ref_mlc_data, ref_llc_data)
 
 %% Plot Mapas
 addpath Mapas/
-% trayectoria(odometry_gps, obs_zono,1,1)  %path , lake
-Mapa_real(odometry_gps, obs_zono,3,4,false)
+trayectoria(odometry_gps, obs_zono,1,0)  %path , lake
+Mapa_real(odometry_gps, obs_zono,0,0,false)
 % % Lake = 0 Mapa Lago de la Vida Grande % %
 % % Lake = 1 Mapa Lago del Alamillo Izquierda % %
 % % Lake = 2 Mapa Lago del Alamillo Derecha % %
